@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas12_ZahwaRezi</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        .netflix-overlay {
+            background: linear-gradient(
+                to bottom,
+                rgba(0,0,0,0.8) 0%,
+                rgba(0,0,0,0.6) 50%,
+                rgba(0,0,0,0.9) 100%
+            );
+        }
+
+        body {
+            background-image: url('https://images.unsplash.com/photo-1574267433144-797674ff971d?q=80&w=2070');
+            background-attachment: fixed;
+            background-size: cover;
+        }
+    </style>
+</head>
+
+<body class="text-white font-sans antialiased min-h-screen relative">
+
+    <div class="fixed inset-0 netflix-overlay -z-10"></div>
+
+    <!-- NAVBAR -->
+    <nav class="p-6 md:px-12 flex justify-between items-center sticky top-0 z-50 bg-black/60 backdrop-blur-md border-b border-white/10">
+        <h1 class="text-red-600 text-3xl font-extrabold uppercase tracking-tighter">
+            WatchList+
+        </h1>
+
+        <div id="list-count"
+        class="bg-red-600 px-4 py-1 rounded-full text-xs font-bold">
+            Total: 0 Entri
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="max-w-6xl mx-auto px-4 py-10 text-center">
+
+        <h2 class="text-4xl md:text-6xl font-black mb-4">
+            Movie Archive &
+            <span class="text-red-600">Biodata</span>
+        </h2>
+
+        <!-- BIODATA -->
+        <div class="bg-white/5 backdrop-blur-xl p-6 rounded-2xl border border-white/10 max-w-2xl mx-auto mt-8 text-left">
+
+            <h3 class="text-red-500 font-bold uppercase text-xs mb-3 tracking-widest">
+                Penonton
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+
+                <div>
+                    <label class="text-zinc-400">Nama</label>
+
+                    <input
+                    type="text"
+                    id="bio-name"
+                    value="Zahwa Rezi Fadhilah Yasyfi"
+                    class="w-full mt-1 p-3 rounded-lg bg-zinc-800 border border-zinc-700 outline-none">
+                </div>
+
+                <div>
+                    <label class="text-zinc-400">Umur</label>
+
+                    <input
+                    type="number"
+                    id="bio-age"
+                    value="19"
+                    class="w-full mt-1 p-3 rounded-lg bg-zinc-800 border border-zinc-700 outline-none">
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="text-zinc-400">Genre Favorit</label>
+
+                    <input
+                    type="text"
+                    id="bio-genre"
+                    value="Sci-Fi & Action"
+                    class="w-full mt-1 p-3 rounded-lg bg-zinc-800 border border-zinc-700 outline-none">
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- FORM -->
+    <section class="max-w-5xl mx-auto px-4 pb-16">
+
+        <div class="bg-zinc-900/90 backdrop-blur-md p-8 rounded-3xl border border-zinc-800 shadow-2xl">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- KOLOM 1 -->
+                <div class="space-y-4">
+
+                    <div>
+                        <label class="text-xs font-bold text-zinc-500 uppercase">
+                            Judul Film
+                        </label>
+
+                        <input
+                        type="text"
+                        id="movie-title"
+                        class="w-full mt-1 p-3 rounded-lg bg-zinc-800 border border-zinc-700 focus:border-red-600 outline-none transition">
+                    </div>
+
+                    <div>
+                        <label class="text-xs font-bold text-zinc-500 uppercase">
+                            Upload Poster
+                        </label>
+
+                        <input
+                        type="file"
+                        id="movie-poster"
+                        accept="image/*"
+                        class="w-full mt-1 p-3 rounded-lg bg-zinc-800 border border-zinc-700 text-sm">
+                    </div>
+
+                </div>
+
+                <!-- KOLOM 2 -->
+                <div class="space-y-4">
+
+                    <div>
+                        <label class="text-xs font-bold text-zinc-500 uppercase">
+                            Genre
+                        </label>
+
+                        <select
+                        id="movie-genre"
+                        class="w-full mt-1 p-3 rounded-lg bg-zinc-800 border border-zinc-700 focus:border-red-600 outline-none transition">
+
+                            <option value="">-- Pilih Genre --</option>
+                            <option value="Sci-Fi">Sci-Fi</option>
+                            <option value="Action">Action</option>
+                            <option value="Horror">Horror</option>
+                            <option value="Comedy">Comedy</option>
+                            <option value="Romance">Romance</option>
+                            <option value="Documentary">Documentary</option>
+                            <option value="Animation">Animation</option>
+                            <option value="Thriller">Thriller</option>
+
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+
+                        <div>
+                            <label class="text-xs font-bold text-zinc-500 uppercase">
+                                Rilis
+                            </label>
+
+                            <input
+                            type="date"
+                            id="release-date"
+                            class="w-full mt-1 p-3 rounded-lg bg-zinc-800 border border-zinc-700 focus:border-red-600 outline-none transition text-xs">
+                        </div>
+
+                        <div>
+                            <label class="text-xs font-bold text-zinc-500 uppercase">
+                                Rating
+                            </label>
+
+                            <select
+                            id="movie-rating"
+                            class="w-full mt-1 p-3 rounded-lg bg-zinc-800 border border-zinc-700 focus:border-red-600 outline-none transition">
+
+                                <option value="⭐">1 Star</option>
+                                <option value="⭐⭐">2 Stars</option>
+                                <option value="⭐⭐⭐">3 Stars</option>
+                                <option value="⭐⭐⭐⭐">4 Stars</option>
+                                <option value="⭐⭐⭐⭐⭐" selected>5 Stars</option>
+
+                            </select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- KOLOM 3 -->
+                <div class="flex flex-col justify-between space-y-4">
+
+                    <div>
+
+                        <label class="text-xs font-bold text-zinc-500 uppercase">
+                            Status Tontonan
+                        </label>
+
+                        <div class="mt-2 space-y-2">
+
+                            <label class="flex items-center gap-2 text-sm cursor-pointer">
+                                <input
+                                type="radio"
+                                name="status"
+                                value="Belum Ditonton"
+                                checked
+                                class="accent-red-600">
+
+                                Belum Ditonton
+                            </label>
+
+                            <label class="flex items-center gap-2 text-sm cursor-pointer">
+                                <input
+                                type="radio"
+                                name="status"
+                                value="Lanjut Menonton"
+                                class="accent-red-600">
+
+                                Lanjut Menonton
+                            </label>
+
+                            <label class="flex items-center gap-2 text-sm cursor-pointer">
+                                <input
+                                type="radio"
+                                name="status"
+                                value="Sudah Ditonton"
+                                class="accent-red-600">
+
+                                Sudah Ditonton
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <button
+                    id="add-btn"
+                    class="w-full bg-red-600 py-4 rounded-xl font-black hover:bg-red-700 transition tracking-widest shadow-xl shadow-red-600/20">
+
+                        SAVE TO ARCHIVE
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- LIST FILM -->
+    <main class="px-4 md:px-12 pb-20">
+
+        <div
+        id="movie-list"
+        class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+        </div>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        const btn = document.getElementById('add-btn');
+        const list = document.getElementById('movie-list');
+        const countBadge = document.getElementById('list-count');
+
+        let count = 0;
+
+        btn.addEventListener('click', () => {
+
+            const title =
+            document.getElementById('movie-title').value;
+
+            const genre =
+            document.getElementById('movie-genre').value;
+
+            const date =
+            document.getElementById('release-date').value;
+
+            const rating =
+            document.getElementById('movie-rating').value;
+
+            const status =
+            document.querySelector('input[name="status"]:checked').value;
+
+            const posterInput =
+            document.getElementById('movie-poster');
+
+            const file =
+            posterInput.files[0];
+
+            if (!title || !genre || !date) {
+                return alert("Lengkapi inputnya dulu!");
+            }
+
+            let posterURL =
+            "https://via.placeholder.com/300x450?text=No+Image";
+
+            if (file) {
+                posterURL = URL.createObjectURL(file);
+            }
+
+            const card = document.createElement('div');
+
+            card.className =
+            "bg-zinc-900 rounded-lg overflow-hidden border border-zinc-800 flex flex-col group hover:scale-105 transition duration-500 shadow-2xl";
+
+            card.innerHTML = `
+                <div class="relative h-72 overflow-hidden">
+
+                    <img
+                    src="${posterURL}"
+                    class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+
+                    <button
+                    class="del-btn absolute top-2 right-2 bg-black/50 p-2 rounded-full hover:bg-red-600 transition">
+
+                        ✕
+
+                    </button>
+
+                    <div class="absolute bottom-2 left-2 flex flex-col">
+
+                        <span class="text-yellow-400 text-xs">
+                            ${rating}
+                        </span>
+
+                        <span class="text-[10px] font-bold text-zinc-300 uppercase">
+                            ${genre}
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="p-3">
+
+                    <h4 class="font-bold text-sm truncate">
+                        ${title}
+                    </h4>
+
+                    <p class="text-[10px] text-zinc-500 mb-2">
+                        ${date}
+                    </p>
+
+                    <div class="text-[9px] font-black uppercase tracking-tighter
+                    ${status === 'Sudah Ditonton'
+                    ? 'text-green-500'
+                    : status === 'Lanjut Menonton'
+                    ? 'text-yellow-500'
+                    : 'text-red-500'}">
+
+                        ● ${status}
+
+                    </div>
+
+                </div>
+            `;
+
+            list.appendChild(card);
+
+            count++;
+
+            countBadge.innerText =
+            `Total: ${count} Entri`;
+
+            card.querySelector('.del-btn')
+            .addEventListener('click', () => {
+
+                card.remove();
+
+                count--;
+
+                countBadge.innerText =
+                `Total: ${count} Entri`;
+
+            });
+
+            // RESET FORM
+            document.getElementById('movie-title').value = '';
+            document.getElementById('movie-poster').value = '';
+
+        });
+
+    </script>
+
+</body>
+</html>
